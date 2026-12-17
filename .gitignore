@@ -1,0 +1,20 @@
+
+# Compiled files
+*.exe
+*.o
+*.out
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE files
+.vscode/
+
+# Generated large datasets
+data/*.csv
+data/*.txt
+
+# Temporary files
+*.tmp
+*.log
