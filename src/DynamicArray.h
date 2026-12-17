@@ -1,3 +1,4 @@
+
 #ifndef DYNAMICARRAY_H
 #define DYNAMICARRAY_H
 
@@ -17,9 +18,12 @@ public:
     ~DynamicArray();
 
     void insert(Aircraft aircraft);
+    bool insertAt(int index, Aircraft aircraft);
+
     int search(int aircraftID);
     void deleteAircraft(int aircraftID);
     bool updateAircraft(int aircraftID, Aircraft updatedAircraft);
+
     void display();
     int getSize();
 };

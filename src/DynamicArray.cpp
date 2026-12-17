@@ -41,6 +41,29 @@ void DynamicArray::insert(Aircraft aircraft)
     size++;
 }
 
+bool DynamicArray::insertAt(int index, Aircraft aircraft)
+{
+    if (index < 0 || index > size)
+    {
+        return false;
+    }
+
+    if (size == capacity)
+    {
+        resize();
+    }
+
+    for (int i = size; i > index; i--)
+    {
+        arr[i] = arr[i - 1];
+    }
+
+    arr[index] = aircraft;
+    size++;
+
+    return true;
+}
+
 int DynamicArray::search(int aircraftID)
 {
     for (int i = 0; i < size; i++)
@@ -70,6 +93,7 @@ void DynamicArray::deleteAircraft(int aircraftID)
     }
 
     size--;
+
     cout << "Aircraft deleted successfully!" << endl;
 }
 
