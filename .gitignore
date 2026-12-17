@@ -11,9 +11,8 @@ __pycache__/
 # IDE files
 .vscode/
 
-# Generated large datasets
-data/*.csv
-data/*.txt
+
+
 
 # Temporary files
 *.tmp
