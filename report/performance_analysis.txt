@@ -1,4 +1,4 @@
-# AATCS – Performance Analysis
+# AATCS - Performance Analysis
 
 ## 1. Dynamic Array
 
@@ -22,12 +22,12 @@ In our benchmark, positional insertion and deletion involved shifting elements. 
 
 ## 4. Comparison of Results
 
-The Doubly Linked List achieved the lowest total execution time for all tested dataset sizes:
+The Doubly Linked List achieved the lowest total execution time for all four tested dataset sizes:
 
-- 10,000 records: 1,160.26 ms
-- 25,000 records: 2,352.18 ms
-- 50,000 records: 7,849.60 ms
-- 100,000 records: 18,331.30 ms
+- 10,000 records: 1,408.88 ms
+- 25,000 records: 3,144.82 ms
+- 50,000 records: 9,253.47 ms
+- 100,000 records: 20,945.60 ms
 
 The Dynamic Array achieved the fastest search and update times in these experiments.
 
@@ -44,6 +44,7 @@ This value represents the whole program, not an individual data structure. The e
 Based on our implementation and tested mixed-operation workload, the Doubly Linked List provided the best overall execution time and lowest estimated storage usage.
 
 The Dynamic Array was better for direct index-based access, while the Circular Queue was suitable for FIFO aircraft processing.
+
 ## 7. Experimental Environment
 
 All benchmarks were performed on the following system:
