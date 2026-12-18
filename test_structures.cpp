@@ -1,0 +1,166 @@
+
+#include <iostream>
+#include "src/DynamicArray.h"
+#include "src/DoublyLinkedList.h"
+#include "src/AircraftQueue.h"
+using namespace std;
+
+Aircraft createAircraft(int id)
+{
+    Aircraft a;
+
+    a.aircraftID = id;
+    a.airline = "PIA";
+    a.aircraftType = "Boeing 777";
+    a.priority = 1;
+    a.arrivalTime = 1734500000;
+    a.runway = 1;
+    a.status = "Waiting";
+
+    return a;
+}
+
+int main()
+{
+    DynamicArray array;
+    DoublyLinkedList list;
+    AircraftQueue queue;
+
+    cout << "\n--- DYNAMIC ARRAY TEST ---\n";
+
+    array.insert(createAircraft(101));
+    array.insert(createAircraft(102));
+    array.insert(createAircraft(103));
+
+    array.insertAt(1, createAircraft(150));
+    array.display();
+    array.deleteAircraft(150);
+array.display();
+
+    cout << "\n--- LINKED LIST TEST ---\n";
+
+    list.insert(createAircraft(101));
+    list.insert(createAircraft(102));
+    list.insert(createAircraft(103));
+
+    list.insertAt(1, createAircraft(150));
+    list.displayForward();
+    list.deleteAircraft(150);
+list.displayForward();
+
+cout << "\n--- SEARCH TEST ---\n";
+
+int arrayResult = array.search(102);
+
+if (arrayResult != -1)
+{
+    cout << "Array: Aircraft 102 found at index "
+         << arrayResult << endl;
+}
+else
+{
+    cout << "Array: Aircraft not found!" << endl;
+}
+
+if (list.search(102) != NULL)
+{
+    cout << "Linked List: Aircraft 102 found!" << endl;
+}
+else
+{
+    cout << "Linked List: Aircraft not found!" << endl;
+}
+
+cout << "\n--- UPDATE TEST ---\n";
+
+Aircraft updated = createAircraft(102);
+updated.airline = "Emirates";
+updated.aircraftType = "Airbus A350";
+updated.status = "Delayed";
+
+if (array.updateAircraft(102, updated))
+{
+    cout << "Array: Aircraft updated!" << endl;
+}
+
+if (list.updateAircraft(102, updated))
+{
+    cout << "Linked List: Aircraft updated!" << endl;
+}
+
+cout << "\nUpdated Array Record:\n";
+array.display();
+
+cout << "\nUpdated Linked List Records:\n";
+list.displayForward();
+cout << "\n--- LINKED LIST BACKWARD TEST ---\n";
+
+list.displayBackward();
+cout << "\n--- HEAD AND TAIL DELETION TEST ---\n";
+
+DoublyLinkedList testList;
+
+testList.insert(createAircraft(401));
+testList.insert(createAircraft(402));
+testList.insert(createAircraft(403));
+
+testList.deleteAircraft(401);
+
+cout << "\nAfter deleting head:\n";
+testList.displayForward();
+cout << "\n--- EMPTY LIST DELETION TEST ---\n";
+
+testList.deleteAircraft(402);
+testList.deleteAircraft(402);
+testList.displayForward();
+
+testList.deleteAircraft(403);
+
+cout << "\nAfter deleting tail:\n";
+testList.displayForward();
+cout << "\n--- EMPTY QUEUE TEST ---\n";
+
+AircraftQueue emptyQueue;
+Aircraft emptyAircraft;
+
+emptyQueue.dequeue(emptyAircraft);
+emptyQueue.display();
+    cout << "\n--- CIRCULAR QUEUE TEST ---\n";
+    
+
+    queue.enqueue(createAircraft(201));
+    queue.enqueue(createAircraft(202));
+    queue.enqueue(createAircraft(203));
+
+    queue.display();
+
+    Aircraft removed;
+
+    if (queue.dequeue(removed))
+    {
+        cout << "\nProcessed Aircraft ID: "
+             << removed.aircraftID << endl;
+    }
+
+    queue.display();
+    cout << "\n--- CIRCULAR QUEUE WRAPAROUND TEST ---\n";
+
+AircraftQueue testQueue;
+
+for (int i = 301; i <= 310; i++)
+{
+    testQueue.enqueue(createAircraft(i));
+}
+
+Aircraft removedAircraft;
+
+testQueue.dequeue(removedAircraft);
+testQueue.dequeue(removedAircraft);
+
+cout << "\nAdding aircraft after dequeue:\n";
+
+testQueue.enqueue(createAircraft(311));
+testQueue.enqueue(createAircraft(312));
+
+testQueue.display();
+}

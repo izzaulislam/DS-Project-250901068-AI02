@@ -10,12 +10,15 @@ private:
     Aircraft* arr;
     int capacity;
     int size;
+  
 
     void resize();
 
 public:
+ 
     DynamicArray();
     ~DynamicArray();
+     long long getMemoryUsage();
 
     void insert(Aircraft aircraft);
     bool insertAt(int index, Aircraft aircraft);

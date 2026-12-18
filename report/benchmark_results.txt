@@ -1,0 +1,61 @@
+# AATCS – Benchmark Results
+
+## 1. Benchmark Setup
+
+Four dataset sizes were tested:
+- 10,000 aircraft
+- 25,000 aircraft
+- 50,000 aircraft
+- 100,000 aircraft
+
+Each dataset was tested using five trials. Each trial performed 10,000 mixed operations:
+- 2,500 insertions
+- 2,500 searches
+- 2,500 updates
+- 2,500 deletions
+
+Total: 50,000 operations per dataset across five trials.
+
+## 2. Average Benchmark Results
+
+All times are in milliseconds (ms).
+
+| Records | Data Structure | Insertion | Search | Update | Deletion | Total |
+|---:|---|---:|---:|---:|---:|---:|
+| 10,000 | Dynamic Array | 5808.12 | 14.55 | 17.16 | 177.20 | 6017.03 |
+| 10,000 | Doubly Linked List | 609.50 | 44.69 | 48.50 | 457.58 | 1160.26 |
+| 10,000 | Circular Queue | 4869.86 | 25.64 | 28.49 | 293.97 | 5217.96 |
+| 25,000 | Dynamic Array | 7672.27 | 10.74 | 10.39 | 532.76 | 8226.17 |
+| 25,000 | Doubly Linked List | 1040.26 | 33.22 | 30.07 | 1248.62 | 2352.18 |
+| 25,000 | Circular Queue | 7215.81 | 18.12 | 16.99 | 770.22 | 8021.14 |
+| 50,000 | Dynamic Array | 14004.70 | 8.65 | 9.89 | 1229.42 | 15252.70 |
+| 50,000 | Doubly Linked List | 3357.69 | 27.19 | 29.12 | 4435.61 | 7849.60 |
+| 50,000 | Circular Queue | 13859.50 | 14.52 | 16.13 | 1690.38 | 15580.50 |
+| 100,000 | Dynamic Array | 29338.80 | 8.27 | 9.77 | 2671.02 | 32027.90 |
+| 100,000 | Doubly Linked List | 7530.63 | 26.85 | 29.26 | 10744.50 | 18331.30 |
+| 100,000 | Circular Queue | 30311.80 | 14.42 | 16.00 | 3664.68 | 34006.90 |
+
+## 3. Estimated Memory Usage
+
+| Records | Dynamic Array | Doubly Linked List | Circular Queue |
+|---:|---:|---:|---:|
+| 10,000 | 2,621,440 bytes | 1,440,000 bytes | 2,621,440 bytes |
+| 25,000 | 5,242,880 bytes | 3,600,000 bytes | 5,242,880 bytes |
+| 50,000 | 10,485,760 bytes | 7,200,000 bytes | 10,485,760 bytes |
+| 100,000 | 20,971,520 bytes | 14,400,000 bytes | 20,971,520 bytes |
+
+These are estimated data-structure storage values. They do not include all dynamic string allocations or memory-management overhead.
+
+## 4. Peak RAM Measurement
+
+The measured peak working-set memory of the complete AATCS process was **84 MB**.
+
+This is a process-level measurement, not a separate RAM measurement for each data structure.
+
+## 5. Summary
+
+The Doubly Linked List achieved the lowest total execution time in all four tested dataset sizes and had the lowest estimated storage usage.
+
+The Dynamic Array performed the fastest searches and updates in these tests.
+
+The Circular Queue supports FIFO processing through circular indexing. However, positional insertion and deletion in this implementation involve shifting elements.

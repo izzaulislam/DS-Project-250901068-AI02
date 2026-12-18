@@ -83,7 +83,6 @@ void DynamicArray::deleteAircraft(int aircraftID)
 
     if (index == -1)
     {
-        cout << "Aircraft not found!" << endl;
         return;
     }
 
@@ -93,10 +92,7 @@ void DynamicArray::deleteAircraft(int aircraftID)
     }
 
     size--;
-
-    cout << "Aircraft deleted successfully!" << endl;
 }
-
 bool DynamicArray::updateAircraft(int aircraftID, Aircraft updatedAircraft)
 {
     int index = search(aircraftID);
@@ -135,4 +131,8 @@ void DynamicArray::display()
 int DynamicArray::getSize()
 {
     return size;
+}
+long long DynamicArray::getMemoryUsage()
+{
+    return sizeof(Aircraft) * capacity;
 }
