@@ -163,4 +163,34 @@ testQueue.enqueue(createAircraft(311));
 testQueue.enqueue(createAircraft(312));
 
 testQueue.display();
+cout << "\n--- VALIDATION TESTS ---\n";
+
+cout << "\nSearching for aircraft 999:\n";
+
+if (array.search(999) == -1)
+{
+    cout << "Array: Missing aircraft handled correctly!" << endl;
+}
+
+if (list.search(999) == NULL)
+{
+    cout << "Linked List: Missing aircraft handled correctly!" << endl;
+}
+
+cout << "\nUpdating missing aircraft:\n";
+
+if (!array.updateAircraft(999, createAircraft(999)))
+{
+    cout << "Array: Missing aircraft update rejected!" << endl;
+}
+
+if (!list.updateAircraft(999, createAircraft(999)))
+{
+    cout << "Linked List: Missing aircraft update rejected!" << endl;
+}
+
+cout << "\nDeleting missing aircraft:\n";
+
+array.deleteAircraft(999);
+list.deleteAircraft(999);
 }
