@@ -220,4 +220,31 @@ if (firstAircraft.aircraftID == 501)
 {
     cout << "FIFO order maintained after resizing!" << endl;
 }
+cout << "\n--- QUEUE POSITIONAL OPERATIONS TEST ---\n";
+
+AircraftQueue positionQueue;
+
+positionQueue.enqueue(createAircraft(601));
+positionQueue.enqueue(createAircraft(602));
+positionQueue.enqueue(createAircraft(603));
+
+positionQueue.insertAt(1, createAircraft(650));
+
+cout << "\nQueue size after insertion: "
+     << positionQueue.getSize() << endl;
+
+if (positionQueue.search(650) == 1)
+{
+    cout << "Queue positional insertion successful!" << endl;
+}
+
+positionQueue.deleteAt(1);
+
+if (positionQueue.search(650) == -1)
+{
+    cout << "Queue positional deletion successful!" << endl;
+}
+
+cout << "\nFinal queue size: "
+     << positionQueue.getSize() << endl;
 }
