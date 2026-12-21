@@ -193,4 +193,31 @@ cout << "\nDeleting missing aircraft:\n";
 
 array.deleteAircraft(999);
 list.deleteAircraft(999);
+cout << "\n--- QUEUE RESIZING TEST ---\n";
+
+AircraftQueue resizeQueue;
+
+for (int i = 501; i <= 510; i++)
+{
+    resizeQueue.enqueue(createAircraft(i));
+}
+
+cout << "\nQueue size before resizing: "
+     << resizeQueue.getSize() << endl;
+
+resizeQueue.enqueue(createAircraft(511));
+
+cout << "\nQueue size after resizing: "
+     << resizeQueue.getSize() << endl;
+
+cout << "\nChecking FIFO order after resizing:\n";
+
+Aircraft firstAircraft;
+
+resizeQueue.dequeue(firstAircraft);
+
+if (firstAircraft.aircraftID == 501)
+{
+    cout << "FIFO order maintained after resizing!" << endl;
+}
 }
