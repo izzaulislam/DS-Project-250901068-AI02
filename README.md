@@ -1,79 +1,112 @@
 # AATCS
 ## Aircraft Allocation and Tracking Control System
 
-### Project Overview
-AATCS is a C++17-based Aircraft Management System developed to manage aircraft records and compare the performance of different data structures.
+### 1. Project Overview
 
-The project focuses on efficient insertion, searching, updating, deletion, and retrieval of aircraft records.
+AATCS is a C++17-based aircraft management system developed to manage aircraft records and compare the performance of different data structures.
 
-### Data Structures
-This project implements and compares:
+The project focuses on efficient insertion, searching, updating, deletion, retrieval, and FIFO aircraft processing.
 
-1. Dynamic Array
-2. Doubly Linked List
-3. Circular Array Queue
+### 2. Problem Statement
 
-### Main Features
-- Insert aircraft at a specified position
-- Search aircraft by ID
-- Update aircraft records
-- Delete aircraft records
-- Display aircraft records
-- Forward and backward traversal in the Doubly Linked List
-- Remove front aircraft using queue dequeue
-- Load aircraft datasets from CSV files
-- Compare data structure performance
+Managing large numbers of aircraft records requires efficient data storage and retrieval. Different data structures have different advantages and limitations.
 
-### Dataset Sizes
+This project implements and compares three data structures using identical aircraft datasets and operations to evaluate their performance and scalability.
+
+### 3. Data Structures Implemented
+
+**1. Dynamic Array**
+- Stores aircraft records in a dynamically allocated array.
+- Supports insertion, searching, updating, and deletion.
+- Uses shifting for positional insertion and deletion.
+
+**2. Doubly Linked List**
+- Stores aircraft records in connected nodes.
+- Supports forward and backward traversal.
+- Supports insertion, searching, updating, and deletion.
+
+**3. Circular Array Queue**
+- Uses front and rear positions with circular indexing.
+- Supports FIFO aircraft processing.
+- Reuses available array positions through circular movement.
+
+### 4. Main Features
+
+- Insert aircraft at a specified position.
+- Search aircraft by ID.
+- Update existing aircraft records.
+- Delete aircraft records.
+- Display aircraft records.
+- Traverse the doubly linked list in both directions.
+- Process aircraft using FIFO queue operations.
+- Load aircraft datasets from CSV files.
+- Compare data structure performance.
+
+### 5. Datasets
+
 The project includes four datasets:
 
-- 10,000 records
-- 25,000 records
-- 50,000 records
-- 100,000 records
+- 10,000 aircraft records
+- 25,000 aircraft records
+- 50,000 aircraft records
+- 100,000 aircraft records
 
-### Benchmarking
-The system compares:
+Datasets are stored in the `data/` directory.
+
+### 6. Benchmarking
+
+The project evaluates:
 
 - Insertion time
-- Search time
-- Update time
+- Searching time
+- Updating time
 - Deletion time
 - Total execution time
 - Estimated memory usage
 
-Benchmark results are saved in:
+Benchmark results are stored in `benchmarks/benchmark_results.csv`.
 
-`benchmarks/benchmark_results.csv`
+Performance analysis and graphs are available in the `report/` directory.
 
-Performance graphs and analysis are stored in the `report/` folder.
+### 7. Technologies Used
 
-### Technologies
 - C++17
-- GNU G++ Compiler
+- GNU G++ compiler (MSYS2 UCRT64)
 - Git and GitHub
 - CSV datasets
+- Python for dataset generation and graphs
 
-### Project Structure
-- `src/` – Source code and header files
-- `data/` – Aircraft datasets
-- `data_scripts/` – Dataset generator
-- `benchmarks/` – Benchmark results
-- `report/` – Performance analysis and graphs
+### 8. Project Structure
 
-### Build and Execution
+```text
+AATCS/
+├── src/
+├── data/
+├── data_scripts/
+├── benchmarks/
+├── report/
+│   └── graphs/
+├── test_structures.cpp
+├── README.md
+└── .gitignore
+```
 
-Compile the project from the main project directory:
+### 9. Build and Execution
 
-```bash
+Open PowerShell in the project directory.
+
+Compile the project:
+
+```powershell
 g++ -std=c++17 -Wall -Wextra src/main.cpp src/DynamicArray.cpp src/DoublyLinkedList.cpp src/AircraftQueue.cpp -o AATCS.exe
 ```
 
-Run on Windows PowerShell:
+Run the program:
 
 ```powershell
 .\AATCS.exe
 ```
 
-### Author
+### 10. Author
+
 DSA Semester Project
