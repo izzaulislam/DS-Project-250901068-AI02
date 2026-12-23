@@ -107,6 +107,33 @@ Run the program:
 .\AATCS.exe
 ```
 
-### 10. Author
+### 10. Testing
+
+The project includes a separate test program to validate the implemented data structures.
+
+The tests cover:
+
+- Dynamic Array insertion, deletion, searching, and updating.
+- Dynamic Array boundary conditions and invalid indexes.
+- Doubly Linked List forward and backward traversal.
+- Linked List head, tail, and empty-list operations.
+- Circular Queue FIFO processing and wraparound.
+- Circular Queue dynamic resizing.
+- Positional insertion and deletion.
+- Handling of missing aircraft records.
+
+Compile the test program:
+
+```powershell
+g++ -std=c++17 test_structures.cpp src/DynamicArray.cpp src/DoublyLinkedList.cpp src/AircraftQueue.cpp -o test_structures.exe
+```
+
+Run the tests:
+
+```powershell
+.\test_structures.exe
+```
+
+### 11. Author
 
 DSA Semester Project
