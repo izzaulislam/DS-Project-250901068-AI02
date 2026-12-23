@@ -35,7 +35,7 @@ int main()
     array.insertAt(1, createAircraft(150));
     array.display();
     array.deleteAircraft(150);
-array.display();
+    array.display();
 
     cout << "\n--- LINKED LIST TEST ---\n";
 
@@ -46,87 +46,91 @@ array.display();
     list.insertAt(1, createAircraft(150));
     list.displayForward();
     list.deleteAircraft(150);
-list.displayForward();
+    list.displayForward();
 
-cout << "\n--- SEARCH TEST ---\n";
+    cout << "\n--- SEARCH TEST ---\n";
 
-int arrayResult = array.search(102);
+    int arrayResult = array.search(102);
 
-if (arrayResult != -1)
-{
-    cout << "Array: Aircraft 102 found at index "
-         << arrayResult << endl;
-}
-else
-{
-    cout << "Array: Aircraft not found!" << endl;
-}
+    if (arrayResult != -1)
+    {
+        cout << "Array: Aircraft 102 found at index "
+             << arrayResult << endl;
+    }
+    else
+    {
+        cout << "Array: Aircraft not found!" << endl;
+    }
 
-if (list.search(102) != NULL)
-{
-    cout << "Linked List: Aircraft 102 found!" << endl;
-}
-else
-{
-    cout << "Linked List: Aircraft not found!" << endl;
-}
+    if (list.search(102) != NULL)
+    {
+        cout << "Linked List: Aircraft 102 found!" << endl;
+    }
+    else
+    {
+        cout << "Linked List: Aircraft not found!" << endl;
+    }
 
-cout << "\n--- UPDATE TEST ---\n";
+    cout << "\n--- UPDATE TEST ---\n";
 
-Aircraft updated = createAircraft(102);
-updated.airline = "Emirates";
-updated.aircraftType = "Airbus A350";
-updated.status = "Delayed";
+    Aircraft updated = createAircraft(102);
+    updated.airline = "Emirates";
+    updated.aircraftType = "Airbus A350";
+    updated.status = "Delayed";
 
-if (array.updateAircraft(102, updated))
-{
-    cout << "Array: Aircraft updated!" << endl;
-}
+    if (array.updateAircraft(102, updated))
+    {
+        cout << "Array: Aircraft updated!" << endl;
+    }
 
-if (list.updateAircraft(102, updated))
-{
-    cout << "Linked List: Aircraft updated!" << endl;
-}
+    if (list.updateAircraft(102, updated))
+    {
+        cout << "Linked List: Aircraft updated!" << endl;
+    }
 
-cout << "\nUpdated Array Record:\n";
-array.display();
+    cout << "\nUpdated Array Record:\n";
+    array.display();
 
-cout << "\nUpdated Linked List Records:\n";
-list.displayForward();
-cout << "\n--- LINKED LIST BACKWARD TEST ---\n";
+    cout << "\nUpdated Linked List Records:\n";
+    list.displayForward();
 
-list.displayBackward();
-cout << "\n--- HEAD AND TAIL DELETION TEST ---\n";
+    cout << "\n--- LINKED LIST BACKWARD TEST ---\n";
 
-DoublyLinkedList testList;
+    list.displayBackward();
 
-testList.insert(createAircraft(401));
-testList.insert(createAircraft(402));
-testList.insert(createAircraft(403));
+    cout << "\n--- HEAD AND TAIL DELETION TEST ---\n";
 
-testList.deleteAircraft(401);
+    DoublyLinkedList testList;
 
-cout << "\nAfter deleting head:\n";
-testList.displayForward();
-cout << "\n--- EMPTY LIST DELETION TEST ---\n";
+    testList.insert(createAircraft(401));
+    testList.insert(createAircraft(402));
+    testList.insert(createAircraft(403));
 
-testList.deleteAircraft(402);
-testList.deleteAircraft(402);
-testList.displayForward();
+    testList.deleteAircraft(401);
 
-testList.deleteAircraft(403);
+    cout << "\nAfter deleting head:\n";
+    testList.displayForward();
 
-cout << "\nAfter deleting tail:\n";
-testList.displayForward();
-cout << "\n--- EMPTY QUEUE TEST ---\n";
+    cout << "\n--- EMPTY LIST DELETION TEST ---\n";
 
-AircraftQueue emptyQueue;
-Aircraft emptyAircraft;
+    testList.deleteAircraft(402);
+    testList.deleteAircraft(402);
+    testList.displayForward();
 
-emptyQueue.dequeue(emptyAircraft);
-emptyQueue.display();
+    testList.deleteAircraft(403);
+
+    cout << "\nAfter deleting tail:\n";
+    testList.displayForward();
+
+    cout << "\n--- EMPTY QUEUE TEST ---\n";
+
+    AircraftQueue emptyQueue;
+    Aircraft emptyAircraft;
+
+    emptyQueue.dequeue(emptyAircraft);
+    emptyQueue.display();
+
     cout << "\n--- CIRCULAR QUEUE TEST ---\n";
-    
 
     queue.enqueue(createAircraft(201));
     queue.enqueue(createAircraft(202));
@@ -143,108 +147,136 @@ emptyQueue.display();
     }
 
     queue.display();
+
     cout << "\n--- CIRCULAR QUEUE WRAPAROUND TEST ---\n";
 
-AircraftQueue testQueue;
+    AircraftQueue testQueue;
 
-for (int i = 301; i <= 310; i++)
-{
-    testQueue.enqueue(createAircraft(i));
-}
+    for (int i = 301; i <= 310; i++)
+    {
+        testQueue.enqueue(createAircraft(i));
+    }
 
-Aircraft removedAircraft;
+    Aircraft removedAircraft;
 
-testQueue.dequeue(removedAircraft);
-testQueue.dequeue(removedAircraft);
+    testQueue.dequeue(removedAircraft);
+    testQueue.dequeue(removedAircraft);
 
-cout << "\nAdding aircraft after dequeue:\n";
+    cout << "\nAdding aircraft after dequeue:\n";
 
-testQueue.enqueue(createAircraft(311));
-testQueue.enqueue(createAircraft(312));
+    testQueue.enqueue(createAircraft(311));
+    testQueue.enqueue(createAircraft(312));
 
-testQueue.display();
-cout << "\n--- VALIDATION TESTS ---\n";
+    testQueue.display();
 
-cout << "\nSearching for aircraft 999:\n";
+    cout << "\n--- VALIDATION TESTS ---\n";
 
-if (array.search(999) == -1)
-{
-    cout << "Array: Missing aircraft handled correctly!" << endl;
-}
+    cout << "\nSearching for aircraft 999:\n";
 
-if (list.search(999) == NULL)
-{
-    cout << "Linked List: Missing aircraft handled correctly!" << endl;
-}
+    if (array.search(999) == -1)
+    {
+        cout << "Array: Missing aircraft handled correctly!" << endl;
+    }
 
-cout << "\nUpdating missing aircraft:\n";
+    if (list.search(999) == NULL)
+    {
+        cout << "Linked List: Missing aircraft handled correctly!" << endl;
+    }
 
-if (!array.updateAircraft(999, createAircraft(999)))
-{
-    cout << "Array: Missing aircraft update rejected!" << endl;
-}
+    cout << "\nUpdating missing aircraft:\n";
 
-if (!list.updateAircraft(999, createAircraft(999)))
-{
-    cout << "Linked List: Missing aircraft update rejected!" << endl;
-}
+    if (!array.updateAircraft(999, createAircraft(999)))
+    {
+        cout << "Array: Missing aircraft update rejected!" << endl;
+    }
 
-cout << "\nDeleting missing aircraft:\n";
+    if (!list.updateAircraft(999, createAircraft(999)))
+    {
+        cout << "Linked List: Missing aircraft update rejected!" << endl;
+    }
 
-array.deleteAircraft(999);
-list.deleteAircraft(999);
-cout << "\n--- QUEUE RESIZING TEST ---\n";
+    cout << "\nDeleting missing aircraft:\n";
 
-AircraftQueue resizeQueue;
+    array.deleteAircraft(999);
+    list.deleteAircraft(999);
 
-for (int i = 501; i <= 510; i++)
-{
-    resizeQueue.enqueue(createAircraft(i));
-}
+    cout << "\n--- QUEUE RESIZING TEST ---\n";
 
-cout << "\nQueue size before resizing: "
-     << resizeQueue.getSize() << endl;
+    AircraftQueue resizeQueue;
 
-resizeQueue.enqueue(createAircraft(511));
+    for (int i = 501; i <= 510; i++)
+    {
+        resizeQueue.enqueue(createAircraft(i));
+    }
 
-cout << "\nQueue size after resizing: "
-     << resizeQueue.getSize() << endl;
+    cout << "\nQueue size before resizing: "
+         << resizeQueue.getSize() << endl;
 
-cout << "\nChecking FIFO order after resizing:\n";
+    resizeQueue.enqueue(createAircraft(511));
 
-Aircraft firstAircraft;
+    cout << "\nQueue size after resizing: "
+         << resizeQueue.getSize() << endl;
 
-resizeQueue.dequeue(firstAircraft);
+    cout << "\nChecking FIFO order after resizing:\n";
 
-if (firstAircraft.aircraftID == 501)
-{
-    cout << "FIFO order maintained after resizing!" << endl;
-}
-cout << "\n--- QUEUE POSITIONAL OPERATIONS TEST ---\n";
+    Aircraft firstAircraft;
 
-AircraftQueue positionQueue;
+    resizeQueue.dequeue(firstAircraft);
 
-positionQueue.enqueue(createAircraft(601));
-positionQueue.enqueue(createAircraft(602));
-positionQueue.enqueue(createAircraft(603));
+    if (firstAircraft.aircraftID == 501)
+    {
+        cout << "FIFO order maintained after resizing!" << endl;
+    }
 
-positionQueue.insertAt(1, createAircraft(650));
+    cout << "\n--- QUEUE POSITIONAL OPERATIONS TEST ---\n";
 
-cout << "\nQueue size after insertion: "
-     << positionQueue.getSize() << endl;
+    AircraftQueue positionQueue;
 
-if (positionQueue.search(650) == 1)
-{
-    cout << "Queue positional insertion successful!" << endl;
-}
+    positionQueue.enqueue(createAircraft(601));
+    positionQueue.enqueue(createAircraft(602));
+    positionQueue.enqueue(createAircraft(603));
 
-positionQueue.deleteAt(1);
+    positionQueue.insertAt(1, createAircraft(650));
 
-if (positionQueue.search(650) == -1)
-{
-    cout << "Queue positional deletion successful!" << endl;
-}
+    cout << "\nQueue size after insertion: "
+         << positionQueue.getSize() << endl;
 
-cout << "\nFinal queue size: "
-     << positionQueue.getSize() << endl;
+    if (positionQueue.search(650) == 1)
+    {
+        cout << "Queue positional insertion successful!" << endl;
+    }
+
+    positionQueue.deleteAt(1);
+
+    if (positionQueue.search(650) == -1)
+    {
+        cout << "Queue positional deletion successful!" << endl;
+    }
+
+    cout << "\nFinal queue size: "
+         << positionQueue.getSize() << endl;
+
+    cout << "\n--- DYNAMIC ARRAY BOUNDARY TEST ---\n";
+
+    DynamicArray boundaryArray;
+
+    if (boundaryArray.insertAt(0, createAircraft(701)))
+    {
+        cout << "Insertion at index 0 successful!" << endl;
+    }
+
+    if (!boundaryArray.insertAt(-1, createAircraft(702)))
+    {
+        cout << "Negative index rejected!" << endl;
+    }
+
+    if (!boundaryArray.insertAt(2, createAircraft(703)))
+    {
+        cout << "Index greater than size rejected!" << endl;
+    }
+
+    cout << "\nFinal array size: "
+         << boundaryArray.getSize() << endl;
+
+    return 0;
 }
