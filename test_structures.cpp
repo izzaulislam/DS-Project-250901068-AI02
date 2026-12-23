@@ -277,6 +277,26 @@ int main()
 
     cout << "\nFinal array size: "
          << boundaryArray.getSize() << endl;
+cout << "\n--- LINKED LIST BOUNDARY TEST ---\n";
 
+DoublyLinkedList boundaryList;
+
+if (boundaryList.insertAt(0, createAircraft(801)))
+{
+    cout << "Insertion at index 0 successful!" << endl;
+}
+
+if (!boundaryList.insertAt(-1, createAircraft(802)))
+{
+    cout << "Negative index rejected!" << endl;
+}
+
+if (!boundaryList.insertAt(2, createAircraft(803)))
+{
+    cout << "Index greater than size rejected!" << endl;
+}
+
+cout << "\nFinal linked list size: "
+     << boundaryList.getSize() << endl;
     return 0;
 }
