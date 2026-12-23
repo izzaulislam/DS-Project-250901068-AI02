@@ -1,4 +1,4 @@
-# AATCS – Benchmark Results
+# AATCS - Benchmark Results
 
 ## 1. Benchmark Setup
 
@@ -9,12 +9,14 @@ Four dataset sizes were tested:
 - 100,000 aircraft
 
 Each dataset was tested using five trials. Each trial performed 10,000 mixed operations:
-- 2,500 insertions
+- 2,500 positional insertions
 - 2,500 searches
 - 2,500 updates
 - 2,500 deletions
 
 Total: 50,000 operations per dataset across five trials.
+
+The reported times are averages across five trials.
 
 ## 2. Average Benchmark Results
 
@@ -22,18 +24,18 @@ All times are in milliseconds (ms).
 
 | Records | Data Structure | Insertion | Search | Update | Deletion | Total |
 |---:|---|---:|---:|---:|---:|---:|
-| 10,000 | Dynamic Array | 5808.12 | 14.55 | 17.16 | 177.20 | 6017.03 |
-| 10,000 | Doubly Linked List | 609.50 | 44.69 | 48.50 | 457.58 | 1160.26 |
-| 10,000 | Circular Queue | 4869.86 | 25.64 | 28.49 | 293.97 | 5217.96 |
-| 25,000 | Dynamic Array | 7672.27 | 10.74 | 10.39 | 532.76 | 8226.17 |
-| 25,000 | Doubly Linked List | 1040.26 | 33.22 | 30.07 | 1248.62 | 2352.18 |
-| 25,000 | Circular Queue | 7215.81 | 18.12 | 16.99 | 770.22 | 8021.14 |
-| 50,000 | Dynamic Array | 14004.70 | 8.65 | 9.89 | 1229.42 | 15252.70 |
-| 50,000 | Doubly Linked List | 3357.69 | 27.19 | 29.12 | 4435.61 | 7849.60 |
-| 50,000 | Circular Queue | 13859.50 | 14.52 | 16.13 | 1690.38 | 15580.50 |
-| 100,000 | Dynamic Array | 29338.80 | 8.27 | 9.77 | 2671.02 | 32027.90 |
-| 100,000 | Doubly Linked List | 7530.63 | 26.85 | 29.26 | 10744.50 | 18331.30 |
-| 100,000 | Circular Queue | 30311.80 | 14.42 | 16.00 | 3664.68 | 34006.90 |
+| 10,000 | Dynamic Array | 5965.99 | 16.399 | 18.6925 | 253.401 | 6254.48 |
+| 10,000 | Doubly Linked List | 640.783 | 51.6681 | 52.5706 | 663.854 | 1408.88 |
+| 10,000 | Circular Queue | 6241.36 | 27.615 | 31.0102 | 406.131 | 6706.12 |
+| 25,000 | Dynamic Array | 10428 | 15.5218 | 13.1686 | 645.065 | 11101.8 |
+| 25,000 | Doubly Linked List | 1381.27 | 49.2808 | 38.6196 | 1675.64 | 3144.82 |
+| 25,000 | Circular Queue | 10927.8 | 26.3219 | 21.6707 | 933.887 | 11909.7 |
+| 50,000 | Dynamic Array | 19591 | 10.8324 | 10.6183 | 1477.51 | 21090 |
+| 50,000 | Doubly Linked List | 3911.11 | 34.2038 | 31.6258 | 5276.53 | 9253.47 |
+| 50,000 | Circular Queue | 20616.1 | 18.4487 | 17.3796 | 2114.39 | 22766.3 |
+| 100,000 | Dynamic Array | 40670.8 | 14.1076 | 13.4379 | 3145.37 | 43843.8 |
+| 100,000 | Doubly Linked List | 8359.32 | 44.6052 | 39.4413 | 12502.3 | 20945.6 |
+| 100,000 | Circular Queue | 42333.5 | 23.6264 | 21.7396 | 4482.65 | 46861.5 |
 
 ## 3. Estimated Memory Usage
 
@@ -48,7 +50,7 @@ These are estimated data-structure storage values. They do not include all dynam
 
 ## 4. Peak RAM Measurement
 
-The measured peak working-set memory of the complete AATCS process was **84 MB**.
+The measured peak working-set memory of the complete AATCS process was 84 MB.
 
 This is a process-level measurement, not a separate RAM measurement for each data structure.
 
